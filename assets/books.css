@@ -33,6 +33,87 @@
   height: 1rem;
 }
 
+.book-sale-marquee {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 44px;
+  background: #ffc400;
+  color: #1b2047;
+  font-family: var(--inter);
+  font-size: clamp(0.85rem, 1.45vw, 1.15rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.book-sale-marquee-static {
+  align-self: center;
+  margin: 0;
+  padding: 0.65em 1em;
+  text-align: center;
+}
+
+.book-sale-marquee-viewport {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-sale-marquee-static {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .book-sale-marquee-viewport {
+    display: block;
+    overflow: hidden;
+  }
+
+  .book-sale-marquee-track {
+    display: flex;
+    width: max-content;
+    min-height: 44px;
+    animation: book-sale-scroll 24s linear infinite;
+  }
+
+  .book-sale-marquee-strip {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-around;
+    gap: 1.5em;
+    min-width: 100vw;
+    padding-inline: 0.75em;
+  }
+
+  .book-sale-marquee-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5em;
+    white-space: nowrap;
+  }
+
+  .book-sale-marquee-strip span::after {
+    width: 0.34em;
+    height: 0.34em;
+    transform: rotate(45deg);
+    background: currentColor;
+    content: "";
+  }
+
+  @keyframes book-sale-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
 .prost-navbar {
   background-color: var(--prost-blue);
   justify-content: center;
@@ -1130,25 +1211,6 @@
   white-space: nowrap;
 }
 
-.kit-shipping-summary {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.3em 1em;
-  margin: 0.75em 0 0;
-  color: var(--kit-muted);
-  font-size: clamp(0.8rem, 1.35vw, 1.15rem);
-  line-height: 1.35;
-}
-
-.kit-shipping-summary strong {
-  color: #fff;
-}
-
-.kit-shipping-summary[hidden] {
-  display: none;
-}
-
 .kit-checkout {
   display: flex;
   align-items: center;
@@ -1247,10 +1309,6 @@
 
 .book-sale-details {
   font-size: 0.75em;
-}
-
-.book-sale-details del {
-  margin-right: 0.35em;
 }
 
 .paragraph-6-copy {

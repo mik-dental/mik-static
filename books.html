@@ -19,7 +19,7 @@
     />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <link href="./assets/shared.css" rel="stylesheet" type="text/css" />
-    <link href="./assets/books.css?v=2027-01-sale-kit-shipping" rel="stylesheet" type="text/css" />
+    <link href="./assets/books.css?v=2027-01-sale-banner" rel="stylesheet" type="text/css" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link
       href="https://fonts.gstatic.com"
@@ -141,6 +141,25 @@
       src="https://www.facebook.com/tr?id=1473364473373213&ev=PageView&noscript=1"
       alt=""
     /></noscript>
+    <aside class="book-sale-marquee" aria-label="Birthday sale">
+      <p class="book-sale-marquee-static">Lowest price ever</p>
+      <div class="book-sale-marquee-viewport" aria-hidden="true">
+        <div class="book-sale-marquee-track">
+          <div class="book-sale-marquee-strip">
+            <span>Lowest price ever</span>
+            <span>Lowest price ever</span>
+            <span>Lowest price ever</span>
+            <span>Lowest price ever</span>
+          </div>
+          <div class="book-sale-marquee-strip">
+            <span>Lowest price ever</span>
+            <span>Lowest price ever</span>
+            <span>Lowest price ever</span>
+            <span>Lowest price ever</span>
+          </div>
+        </div>
+      </div>
+    </aside>
     <section class="prost-navbar">
       <img
         src="./assets/6839c93074d923e667f3b17b_MK%20logo.webp"
@@ -1104,21 +1123,18 @@
         <div id="kit-add-on" class="kit-purchase" tabindex="-1">
           <p class="kit-offer">All 4 worth ₹4,600 — add them to your Combo for just ₹2,499.</p>
           <label class="kit-add-on" hidden>
-            <input id="kit-checkbox" type="checkbox" aria-controls="kit-shipping-summary kit-checkout" />
+            <input id="kit-checkbox" type="checkbox" aria-controls="kit-checkout" />
             <span class="kit-add-on-copy">
               <span>Yes, add all 4</span>
               <span>— <del>₹4,600</del> ₹2,499</span>
             </span>
           </label>
-          <p id="kit-shipping-summary" class="kit-shipping-summary" hidden>
-            <span>₹9,998 + ₹200 shipping</span>
-            <strong>Total <span id="kit-payable-total">₹10,198</span></strong>
-          </p>
           <a
             id="kit-checkout"
             class="kit-checkout"
             href="https://pages.razorpay.com/mikcombo"
             data-double-combo-url="https://rzp.io/rzp/iFPeVIP"
+            data-double-combo-price="₹9,998"
             data-track-placement="books-kit"
             target="_blank"
             rel="noopener"
@@ -1128,8 +1144,7 @@
           </a>
           <noscript>
             <a href="https://rzp.io/rzp/iFPeVIP" class="kit-checkout" target="_blank" rel="noopener">
-              <strong>Buy Double Combo · ₹10,198</strong>
-              <span>₹9,998 + ₹200 shipping</span>
+              <strong>Buy Double Combo · ₹9,998</strong>
             </a>
           </noscript>
           <p class="kit-sale-note">Optional with Combo · Sale 1–7 January</p>
@@ -1166,7 +1181,6 @@
               class="buy-book-btn combo w-button"
             >
               Buy Combo at ₹7,499
-              <span class="book-sale-details"><del>₹9,999</del> <strong>You save ₹2,500</strong></span>
             </a>
             <a
               href="https://rzp.io/rzp/iFPeVIP"
@@ -2150,8 +2164,7 @@
         const checkout = document.getElementById("kit-checkout");
         const offer = checkout.querySelector(".kit-checkout-offer");
         const price = checkout.querySelector(".kit-checkout-price");
-        const shippingSummary = document.getElementById("kit-shipping-summary");
-        const doubleComboTotal = document.getElementById("kit-payable-total").textContent;
+        const doubleComboPrice = checkout.dataset.doubleComboPrice;
         const status = document.getElementById("kit-selection-status");
         // The tracking script decorates this URL before this listener runs.
         const comboUrl = checkout.href;
@@ -2162,15 +2175,12 @@
           const includeKit = checkbox.checked;
           checkout.href = includeKit ? checkout.dataset.doubleComboUrl : comboUrl;
           offer.textContent = includeKit ? "Double Combo" : comboOffer;
-          price.textContent = includeKit ? doubleComboTotal : comboPrice;
-          shippingSummary.hidden = !includeKit;
+          price.textContent = includeKit ? doubleComboPrice : comboPrice;
         }
 
         checkbox.addEventListener("change", () => {
           updateBundle();
-          status.textContent = checkbox.checked
-            ? `Double Combo selected, ${doubleComboTotal} including ₹200 shipping.`
-            : `${comboOffer} selected, ${comboPrice} before shipping.`;
+          status.textContent = `${offer.textContent} selected, ${price.textContent}.`;
         });
         window.addEventListener("pageshow", updateBundle);
         updateBundle();
