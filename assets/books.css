@@ -666,6 +666,16 @@
   background-color: #e0ddd1;
 }
 
+.combo-offer-buttons {
+  display: grid;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.combo-offer-buttons .double-combo {
+  background-color: #edbd7b;
+}
+
 .div-block-77 {
   grid-column-gap: 5px;
   grid-row-gap: 5px;
