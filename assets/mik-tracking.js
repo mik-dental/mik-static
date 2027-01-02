@@ -12,7 +12,7 @@
     "pages.razorpay.com/mikstarter": { item_id: "mikstarter", item_name: "Starter Volume", price: 2899, forward_utms: true },
     "pages.razorpay.com/mikcombo": { item_id: "mikcombo", item_name: "Combo (Starter + Master)", price: 7499, forward_utms: true },
     "pages.razorpay.com/mikmaster": { item_id: "mikmaster", item_name: "Master Volume", price: 5799, forward_utms: true },
-    "rzp.io/rzp/iFPeVIP": { item_id: "mikdoublecombo", item_name: "Double Combo (Starter + Master + Kit)", price: 9998 },
+    "rzp.io/rzp/iFPeVIP": { item_id: "mikdoublecombo", item_name: "Double Combo (Starter + Master + Kit)", price: 9998, forward_utms: true },
     "rzp.io/rzp/XB9bYbd": { item_id: "implatorque_versa", item_name: "Versa Torque Kit", price: 9998 },
     "rzp.io/rzp/kXnVAJlP": { item_id: "bi_mode_jet", item_name: "Bi-Mode Jet", price: null },
   };
@@ -120,9 +120,11 @@
     return CHECKOUT_BY_URL[url.hostname.toLowerCase() + url.pathname] || null;
   }
 
-  function decorateBooksCheckoutLink(link) {
+  function decorateBooksCheckoutUrl(link, attribute) {
+    var href = link.getAttribute(attribute);
+    if (!href) return;
     var destination;
-    try { destination = new window.URL(link.href, window.location.href); } catch (error) { return; }
+    try { destination = new window.URL(href, window.location.href); } catch (error) { return; }
     var checkout = checkoutForUrl(destination);
     if (!checkout || !checkout.forward_utms) return;
 
@@ -131,12 +133,15 @@
     STANDARD_UTM_PARAMS.forEach(function (key) {
       if (activeTouch[key]) destination.searchParams.set(key, activeTouch[key]);
     });
-    link.href = destination.toString();
+    link.setAttribute(attribute, destination.toString());
   }
 
   function decorateBooksCheckoutLinks() {
     var links = document.querySelectorAll("a[href]");
-    Array.prototype.forEach.call(links, decorateBooksCheckoutLink);
+    Array.prototype.forEach.call(links, function (link) {
+      decorateBooksCheckoutUrl(link, "href");
+      decorateBooksCheckoutUrl(link, "data-double-combo-url");
+    });
   }
 
   var incomingTouch = readIncomingTouch();
