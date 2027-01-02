@@ -12,7 +12,13 @@
     "pages.razorpay.com/mikstarter": { item_id: "mikstarter", item_name: "Starter Volume", price: 2899, forward_utms: true },
     "pages.razorpay.com/mikcombo": { item_id: "mikcombo", item_name: "Combo (Starter + Master)", price: 7499, forward_utms: true },
     "pages.razorpay.com/mikmaster": { item_id: "mikmaster", item_name: "Master Volume", price: 5799, forward_utms: true },
-    "pages.razorpay.com/pl_UHkh9Jh8WOf9Wc/view": { item_id: "mikdoublecombo", item_name: "Double Combo (Starter + Master + Kit)", price: 9998, forward_utms: true },
+    "pages.razorpay.com/pl_UHkh9Jh8WOf9Wc/view": {
+      item_id: "mikdoublecombo",
+      item_name: "Double Combo (Starter + Master + Kit)",
+      price: 9998,
+      forward_utms: true,
+      default_marketing_source: "Unattributed",
+    },
     "rzp.io/rzp/XB9bYbd": { item_id: "implatorque_versa", item_name: "Versa Torque Kit", price: 9998 },
     "rzp.io/rzp/kXnVAJlP": { item_id: "bi_mode_jet", item_name: "Bi-Mode Jet", price: null },
   };
@@ -128,11 +134,16 @@
     var checkout = checkoutForUrl(destination);
     if (!checkout || !checkout.forward_utms) return;
 
-    var activeTouch = getAttribution().active_touch;
-    if (!activeTouch) return;
+    var activeTouch = getAttribution().active_touch || {};
     STANDARD_UTM_PARAMS.forEach(function (key) {
       if (activeTouch[key]) destination.searchParams.set(key, activeTouch[key]);
     });
+    var marketingSource = activeTouch.utm_source || checkout.default_marketing_source;
+    if (marketingSource) {
+      destination.searchParams.set("marketing_source", marketingSource);
+      // The published Razorpay field is currently spelled "Marekting Source".
+      destination.searchParams.set("marekting_source", marketingSource);
+    }
     link.setAttribute(attribute, destination.toString());
   }
 
